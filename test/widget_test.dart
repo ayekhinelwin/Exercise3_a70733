@@ -36,4 +36,25 @@ void main() {
 
     expect(display.data, '72');
   });
+
+  testWidgets('Decimal input prevents duplicate decimal points', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    final decimalButton = find.widgetWithText(FilledButton, '.');
+
+    await tester.ensureVisible(decimalButton);
+    await tester.tap(decimalButton);
+    await tester.pump();
+
+    await tester.tap(decimalButton);
+    await tester.pump();
+
+    final display = tester.widget<Text>(
+      find.byKey(const Key('calculator-display')),
+    );
+
+    expect(display.data, '0.');
+  });
 }

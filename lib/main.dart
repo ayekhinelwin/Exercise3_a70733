@@ -75,6 +75,28 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  // Enter a decimal point and prevent duplicates.
+  void _enterDecimal() {
+    setState(() {
+      if (!_display.contains('.')) {
+        _display += '.';
+      }
+    });
+  }
+
+  // Determine the action for each button.
+  VoidCallback? _buttonAction(String label) {
+    if (_isDigit(label)) {
+      return () => _enterDigit(label);
+    }
+
+    if (label == '.') {
+      return _enterDecimal;
+    }
+
+    return null;
+  }
+
   // Build an individual calculator button.
   Widget _buildButton(String label) {
     final bool isOperator = ['/', 'x', '-', '+'].contains(label);
@@ -96,7 +118,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     }
 
     return FilledButton(
-      onPressed: _isDigit(label) ? () => _enterDigit(label) : null,
+      onPressed: _buttonAction(label),
       style: FilledButton.styleFrom(
         backgroundColor: background,
         foregroundColor: foreground,
