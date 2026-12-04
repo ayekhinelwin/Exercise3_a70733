@@ -57,4 +57,23 @@ void main() {
 
     expect(display.data, '0.');
   });
+
+  testWidgets('AC resets the display to zero', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await tester.tap(find.widgetWithText(FilledButton, '7'));
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilledButton, '2'));
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'AC'));
+    await tester.pump();
+
+    final display = tester.widget<Text>(
+      find.byKey(const Key('calculator-display')),
+    );
+
+    expect(display.data, '0');
+  });
 }

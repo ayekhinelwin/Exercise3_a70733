@@ -84,6 +84,13 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  // Reset the calculator display.
+  void _clear() {
+    setState(() {
+      _display = '0';
+    });
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -92,6 +99,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == '.') {
       return _enterDecimal;
+    }
+
+    if (label == 'AC') {
+      return _clear;
     }
 
     return null;
