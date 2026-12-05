@@ -235,4 +235,13 @@ void main() {
 
     expect(getDisplay(tester), '42');
   });
+
+  testWidgets('Memory clear removes the stored value', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['7', 'MS', 'MC', 'AC', 'MR']);
+
+    expect(getDisplay(tester), '0');
+    expect(find.text('STANDARD MODE • M'), findsNothing);
+  });
 }
