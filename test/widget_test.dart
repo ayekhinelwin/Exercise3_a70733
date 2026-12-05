@@ -219,4 +219,12 @@ void main() {
 
     expect(getDisplay(tester), '32');
   });
+
+  testWidgets('Memory store activates the memory indicator', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['4', '2', 'MS']);
+
+    expect(find.text('STANDARD MODE • M'), findsOneWidget);
+  });
 }

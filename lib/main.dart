@@ -40,6 +40,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
   double? _storedValue;
   String? _operator;
   bool _startNewInput = false;
+  double? _memory;
 
   static const List<String> _buttons = [
     'AC',
@@ -65,6 +66,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '0',
     '.',
     '=',
+    'MS',
   ];
 
   // Check whether a button is a number.
@@ -188,6 +190,19 @@ class _CalculatorPageState extends State<CalculatorPage> {
     _applyUnary((value) => value * value);
   }
 
+  // Save the displayed number into memory.
+  void _memoryStore() {
+    final value = double.tryParse(_display);
+
+    if (value == null || !value.isFinite) {
+      return;
+    }
+
+    setState(() {
+      _memory = value;
+    });
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -228,6 +243,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == 'x²') {
       return _square;
+    }
+
+    if (label == 'MS') {
+      return _memoryStore;
     }
 
     return null;
@@ -422,9 +441,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     'Calculator',
                     style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
                   ),
-                  const Text(
-                    'STANDARD MODE',
-                    style: TextStyle(
+                  Text(
+                    _memory == null ? 'STANDARD MODE' : 'STANDARD MODE • M',
+                    key: const Key('memory-status'),
+                    style: const TextStyle(
                       fontSize: 12,
                       letterSpacing: 2,
                       color: Colors.blueGrey,
