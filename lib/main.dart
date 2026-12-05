@@ -451,6 +451,21 @@ class _CalculatorPageState extends State<CalculatorPage> {
       background = const Color(0xFF3979DD);
     }
 
+    if (_scientificButtons.contains(label)) {
+      background = const Color(0xFF25483F);
+      foreground = const Color(0xFFB1F2D9);
+    }
+
+    if (_memoryButtons.contains(label)) {
+      background = const Color(0xFF302A49);
+      foreground = const Color(0xFFD9CBFF);
+    }
+
+    if (_operator == label) {
+      background = const Color(0xFF5489E8);
+      foreground = Colors.white;
+    }
+
     return FilledButton(
       onPressed: _buttonAction(label),
       style: FilledButton.styleFrom(
