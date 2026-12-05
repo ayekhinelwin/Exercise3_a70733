@@ -533,12 +533,16 @@ class _CalculatorPageState extends State<CalculatorPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
-                        const Text(
-                          'RESULT',
-                          style: TextStyle(
+                        Text(
+                          _display.startsWith('Error')
+                              ? 'INVALID OPERATION'
+                              : _operator != null && _storedValue != null
+                              ? '${_formatNumber(_storedValue!)} $_operator'
+                              : 'RESULT',
+                          style: const TextStyle(
                             color: Colors.blueGrey,
                             fontSize: 12,
-                            letterSpacing: 2,
+                            letterSpacing: 1.5,
                           ),
                         ),
                         const Spacer(),
@@ -550,9 +554,14 @@ class _CalculatorPageState extends State<CalculatorPage> {
                             child: Text(
                               _display,
                               key: const Key('calculator-display'),
-                              style: const TextStyle(
-                                fontSize: 46,
+                              style: TextStyle(
+                                fontSize: _display.startsWith('Error')
+                                    ? 24
+                                    : 46,
                                 fontWeight: FontWeight.w500,
+                                color: _display.startsWith('Error')
+                                    ? const Color(0xFFFDA4AF)
+                                    : Colors.white,
                               ),
                             ),
                           ),
