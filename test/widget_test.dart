@@ -167,4 +167,12 @@ void main() {
 
     expect(getDisplay(tester), '5');
   });
+
+  testWidgets('Percentage converts a number correctly', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['5', '0', '%']);
+
+    expect(getDisplay(tester), '0.5');
+  });
 }

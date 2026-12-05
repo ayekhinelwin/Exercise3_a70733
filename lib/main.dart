@@ -103,6 +103,24 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  //Display the percentage of the current value.
+  void _percentage() {
+    if (_startNewInput && _operator != null) {
+      return;
+    }
+
+    final value = double.tryParse(_display);
+
+    if (value == null) {
+      return;
+    }
+
+    setState(() {
+      _display = _formatNumber(value / 100);
+      _startNewInput = _operator == null;
+    });
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -127,6 +145,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == '=') {
       return _equals;
+    }
+
+    if (label == '%') {
+      return _percentage;
     }
 
     return null;
