@@ -35,6 +35,9 @@ class CalculatorPage extends StatefulWidget {
 
 class _CalculatorPageState extends State<CalculatorPage> {
   String _display = '0';
+  double? _storedValue;
+  String? _operator;
+  bool _startNewInput = false;
 
   static const List<String> _buttons = [
     'AC',
@@ -67,8 +70,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
   // Enter a number into the calculator display.
   void _enterDigit(String digit) {
     setState(() {
-      if (_display == '0') {
+      if (_startNewInput || _display == '0') {
         _display = digit;
+        _startNewInput = false;
       } else {
         _display += digit;
       }
@@ -78,6 +82,11 @@ class _CalculatorPageState extends State<CalculatorPage> {
   // Enter a decimal point and prevent duplicates.
   void _enterDecimal() {
     setState(() {
+      if (_startNewInput) {
+        _display = '0';
+        _startNewInput = false;
+      }
+
       if (!_display.contains('.')) {
         _display += '.';
       }
@@ -88,6 +97,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
   void _clear() {
     setState(() {
       _display = '0';
+      _storedValue = null;
+      _operator = null;
+      _startNewInput = false;
     });
   }
 
@@ -109,17 +121,132 @@ class _CalculatorPageState extends State<CalculatorPage> {
       return _delete;
     }
 
+    if (label == '+') {
+      return () => _selectOperator(label);
+    }
+
+    if (label == '=') {
+      return _equals;
+    }
+
     return null;
   }
 
   // Delete the last character from the display.
   void _delete() {
+    if (_display.startsWith('Error')) {
+      _clear();
+      return;
+    }
+
+    if (_startNewInput && _operator != null) {
+      return;
+    }
+
     setState(() {
       if (_display.length <= 1) {
         _display = '0';
       } else {
         _display = _display.substring(0, _display.length - 1);
       }
+
+      if (_display == '-') {
+        _display = '0';
+      }
+
+      _startNewInput = false;
+    });
+  }
+
+  // Format calculation results.
+  String _formatNumber(double value) {
+    if (value == 0) {
+      return '0';
+    }
+
+    final formatted = double.parse(value.toStringAsPrecision(12)).toString();
+
+    if (formatted.endsWith('.0')) {
+      return formatted.substring(0, formatted.length - 2);
+    }
+
+    return formatted;
+  }
+
+  // Display an error and reset calculation state.
+  void _showError(String message) {
+    _display = message;
+    _storedValue = null;
+    _operator = null;
+    _startNewInput = true;
+  }
+
+  // Perform the selected mathematical operation.
+  double _calculate(double left, double right, String operator) {
+    switch (operator) {
+      case '+':
+        return left + right;
+      default:
+        throw StateError('Unsupported operator');
+    }
+  }
+
+  // Evaluate the current calculation.
+  bool _evaluate() {
+    final left = _storedValue;
+    final right = double.tryParse(_display);
+    final operation = _operator;
+
+    if (left == null || right == null || operation == null) {
+      return false;
+    }
+
+    final result = _calculate(left, right, operation);
+
+    if (!result.isFinite) {
+      _showError('Error: Invalid result');
+      return false;
+    }
+
+    _display = _formatNumber(result);
+    return true;
+  }
+
+  // Store the selected operator.
+  void _selectOperator(String operator) {
+    setState(() {
+      if (_operator != null && !_startNewInput) {
+        if (!_evaluate()) {
+          return;
+        }
+      }
+
+      final current = double.tryParse(_display);
+
+      if (current == null) {
+        return;
+      }
+
+      _storedValue = current;
+      _operator = operator;
+      _startNewInput = true;
+    });
+  }
+
+  // Complete the calculation.
+  void _equals() {
+    if (_operator == null || _startNewInput) {
+      return;
+    }
+
+    setState(() {
+      if (!_evaluate()) {
+        return;
+      }
+
+      _storedValue = null;
+      _operator = null;
+      _startNewInput = true;
     });
   }
 

@@ -10,6 +10,20 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:calculator_app/main.dart';
 
+Future<void> pressButtons(WidgetTester tester, List<String> buttons) async {
+  for (final label in buttons) {
+    final button = find.widgetWithText(FilledButton, label);
+
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pump();
+  }
+}
+
+String? getDisplay(WidgetTester tester) {
+  return tester.widget<Text>(find.byKey(const Key('calculator-display'))).data;
+}
+
 void main() {
   testWidgets('Calculator starts with zero', (tester) async {
     await tester.pumpWidget(const CalculatorApp());
@@ -104,5 +118,13 @@ void main() {
     await tester.pump();
 
     expect(tester.widget<Text>(displayFinder).data, '0');
+  });
+
+  testWidgets('Addition calculates the correct result', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['7', '+', '5', '=']);
+
+    expect(getDisplay(tester), '12');
   });
 }
