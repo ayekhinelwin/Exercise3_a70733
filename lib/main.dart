@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'dart:math' as math;
+
 void main() {
   runApp(const CalculatorApp());
 }
@@ -44,6 +46,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '<',
     '%',
     '/',
+    '√',
     '7',
     '8',
     '9',
@@ -142,6 +145,42 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  // Apply a mathematical function to the current number.
+  void _applyUnary(
+    double Function(double) operation, {
+    String errorMessage = 'Error: Invalid result',
+  }) {
+    if (_startNewInput && _operator != null) {
+      return;
+    }
+
+    final value = double.tryParse(_display);
+
+    if (value == null) {
+      return;
+    }
+
+    setState(() {
+      final result = operation(value);
+
+      if (!result.isFinite) {
+        _showError(errorMessage);
+        return;
+      }
+
+      _display = _formatNumber(result);
+      _startNewInput = _operator == null;
+    });
+  }
+
+  // Calculate the square root.
+  void _squareRoot() {
+    _applyUnary(
+      (value) => math.sqrt(value),
+      errorMessage: 'Error: Negative square root',
+    );
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -174,6 +213,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == '±') {
       return _toggleSign;
+    }
+
+    if (label == '√') {
+      return _squareRoot;
     }
 
     return null;

@@ -187,4 +187,20 @@ void main() {
     await pressButtons(tester, ['±']);
     expect(getDisplay(tester), '8');
   });
+
+  testWidgets('Square root calculates the correct result', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['8', '1', '√']);
+
+    expect(getDisplay(tester), '9');
+  });
+
+  testWidgets('Square root rejects negative numbers', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['9', '±', '√']);
+
+    expect(getDisplay(tester), 'Error: Negative square root');
+  });
 }
