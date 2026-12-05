@@ -47,6 +47,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '%',
     '/',
     '√',
+    'x²',
     '7',
     '8',
     '9',
@@ -181,6 +182,11 @@ class _CalculatorPageState extends State<CalculatorPage> {
     );
   }
 
+  // Calculate the square of a number.
+  void _square() {
+    _applyUnary((value) => value * value);
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -217,6 +223,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == '√') {
       return _squareRoot;
+    }
+
+    if (label == 'x²') {
+      return _square;
     }
 
     return null;
