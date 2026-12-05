@@ -1,93 +1,109 @@
-# Exercise3_a70733
+# Exercise 3 – Flutter Calculator App
 
+A responsive calculator application developed using Flutter and Dart for Exercise 3 at Instituto Politécnico de Bragança (ESTiG).
 
+## Developer Information
 
-## Getting started
+- **Author:** Aye Khine Lwin
+- **Student Number:** a70733
+- **Institution:** Instituto Politécnico de Bragança (IPB)
+- **Assignment:** Exercise 3 – Flutter
+- **Completion Date:** 5 December 2026
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Features
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+### Standard Functionalities
 
-## Add your files
+- Addition (+)
+- Subtraction (-)
+- Multiplication (x)
+- Division (/)
+- Percentage (%)
+- All Clear (AC)
+- Delete
+- Division-by-zero error handling
+- Responsive interface
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+### Additional Functionalities
 
-```
-cd existing_repo
-git remote add origin https://gitlab.estig.ipb.pt/a70733/exercise3_a70733_flutter_calculatorapp.git
-git branch -M main
-git push -uf origin main
-```
+- Decimal input validation
+- Positive and negative sign toggle
+- Square root
+- Negative square root validation
+- Square calculation
+- Exponentiation
+- Memory Store (MS)
+- Memory Recall (MR)
+- Memory Clear (MC)
+- Memory status indicator
+- Recovery from invalid calculations
 
-## Integrate with your tools
+### UI/UX Improvements
 
-* [Set up project integrations](https://gitlab.estig.ipb.pt/a70733/exercise3_a70733_flutter_calculatorapp/-/settings/integrations)
+- Modern dark-themed interface
+- Color-coded calculator buttons
+- Responsive keypad layout
+- Dedicated scientific and memory sections
+- Active operator highlighting
+- Current calculation indicator
+- Visual error feedback
+- Scalable result display
 
-## Collaborate with your team
+## Technologies
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+| Technology | Version |
+|---|---|
+| Flutter | 3.50.1 |
+| Dart | 3.14.0 |
+| Git | 2.55.0 |
+| Visual Studio Code | 1.149.0 |
 
-## Test and Deploy
+The application uses built-in Flutter widgets and Dart mathematical libraries without additional third-party packages.
 
-Use the built-in continuous integration in GitLab.
+## Installation and Execution
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+Requirements:
 
-***
+- Flutter SDK
+- Git
+- Google Chrome or Microsoft Edge
 
-# Editing this README
+Run the following commands from the project directory:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+`flutter pub get`
 
-## Suggestions for a good README
+`flutter run -d chrome`
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Testing
 
-## Name
-Choose a self-explaining name for your project.
+The project includes automated widget tests covering arithmetic operations, input validation, scientific functions, memory operations and error recovery.
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+To perform static code analysis:
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+`flutter analyze`
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+To execute automated tests:
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+`flutter test`
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+## Project Structure
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+- `lib/main.dart` – Application interface and calculator logic
+- `test/widget_test.dart` – Automated widget tests
+- `web/` – Flutter Web configuration
+- `android/` – Android platform configuration
+- `pubspec.yaml` – Project configuration
+- `README.md` – Project documentation
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+## Implementation Notes
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+- Arithmetic operations use sequential evaluation.
+- Percentage converts the current value by dividing it by 100.
+- AC resets the current calculation without clearing stored memory.
+- MC removes the stored memory value.
+- Mobile responsiveness is tested using Chrome browser viewports.
+- Native Android execution has not been tested.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+## Version Control
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Individual Git commits were maintained throughout
