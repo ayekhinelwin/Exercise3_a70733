@@ -211,4 +211,12 @@ void main() {
 
     expect(getDisplay(tester), '36');
   });
+
+  testWidgets('Power calculates the correct result', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['2', 'xʸ', '5', '=']);
+
+    expect(getDisplay(tester), '32');
+  });
 }

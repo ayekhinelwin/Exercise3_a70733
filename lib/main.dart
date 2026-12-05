@@ -48,6 +48,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '/',
     '√',
     'x²',
+    'xʸ',
     '7',
     '8',
     '9',
@@ -205,7 +206,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
       return _delete;
     }
 
-    if (['+', '-', 'x', '/'].contains(label)) {
+    if (['+', '-', 'x', '/', 'xʸ'].contains(label)) {
       return () => _selectOperator(label);
     }
 
@@ -296,6 +297,9 @@ class _CalculatorPageState extends State<CalculatorPage> {
       case '/':
         return left / right;
 
+      case 'xʸ':
+        return math.pow(left, right).toDouble();
+
       default:
         throw StateError('Unsupported operator');
     }
@@ -367,7 +371,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
   // Build an individual calculator button.
   Widget _buildButton(String label) {
-    final bool isOperator = ['/', 'x', '-', '+'].contains(label);
+    final bool isOperator = ['/', 'x', '-', '+', 'xʸ'].contains(label);
 
     Color background = const Color(0xFF242F40);
     Color foreground = Colors.white;
