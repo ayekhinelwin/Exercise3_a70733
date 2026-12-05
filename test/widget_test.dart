@@ -227,4 +227,12 @@ void main() {
 
     expect(find.text('STANDARD MODE • M'), findsOneWidget);
   });
+
+  testWidgets('Memory recall retrieves a stored number', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['4', '2', 'MS', 'AC', 'MR']);
+
+    expect(getDisplay(tester), '42');
+  });
 }

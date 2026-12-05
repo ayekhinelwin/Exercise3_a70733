@@ -67,6 +67,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '.',
     '=',
     'MS',
+    'MR',
   ];
 
   // Check whether a button is a number.
@@ -203,6 +204,20 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  // Retrieve the stored memory value.
+  void _memoryRecall() {
+    final value = _memory;
+
+    if (value == null) {
+      return;
+    }
+
+    setState(() {
+      _display = _formatNumber(value);
+      _startNewInput = _operator == null;
+    });
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -247,6 +262,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == 'MS') {
       return _memoryStore;
+    }
+
+    if (label == 'MR') {
+      return _memoryRecall;
     }
 
     return null;
