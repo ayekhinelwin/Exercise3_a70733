@@ -50,25 +50,25 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '√',
     'x²',
     'xʸ',
-    '7',
-    '8',
-    '9',
     'x',
-    '4',
-    '5',
-    '6',
-    '-',
-    '1',
-    '2',
-    '3',
-    '+',
-    '±',
-    '0',
-    '.',
-    '=',
     'MS',
     'MR',
     'MC',
+    '0',
+    '1',
+    '2',
+    '3',
+    '4',
+    '5',
+    '6',
+    '7',
+    '8',
+    '9',
+    '+',
+    '-',
+    '±',
+    '.',
+    '=',
   ];
 
   // Check whether a button is a number.
@@ -79,6 +79,13 @@ class _CalculatorPageState extends State<CalculatorPage> {
   // Enter a number into the calculator display.
   void _enterDigit(String digit) {
     setState(() {
+      if (_display.startsWith('Error')) {
+        _display = '0';
+        _storedValue = null;
+        _operator = null;
+        _startNewInput = true;
+      }
+
       if (_startNewInput || _display == '0') {
         _display = digit;
         _startNewInput = false;
@@ -91,6 +98,13 @@ class _CalculatorPageState extends State<CalculatorPage> {
   // Enter a decimal point and prevent duplicates.
   void _enterDecimal() {
     setState(() {
+      if (_display.startsWith('Error')) {
+        _display = '0';
+        _storedValue = null;
+        _operator = null;
+        _startNewInput = true;
+      }
+
       if (_startNewInput) {
         _display = '0';
         _startNewInput = false;

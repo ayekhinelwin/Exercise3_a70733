@@ -244,4 +244,24 @@ void main() {
     expect(getDisplay(tester), '0');
     expect(find.text('STANDARD MODE • M'), findsNothing);
   });
+
+  testWidgets('Calculator recovers after square root error', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['9', '±', '√']);
+
+    expect(getDisplay(tester), 'Error: Negative square root');
+
+    await pressButtons(tester, ['5']);
+
+    expect(getDisplay(tester), '5');
+  });
+
+  testWidgets('Decimal input recovers after square root error', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['9', '±', '√', '.', '5']);
+
+    expect(getDisplay(tester), '0.5');
+  });
 }
