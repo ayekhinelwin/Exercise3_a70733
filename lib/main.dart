@@ -121,6 +121,27 @@ class _CalculatorPageState extends State<CalculatorPage> {
     });
   }
 
+  // Toggle between positive and negative values.
+  void _toggleSign() {
+    if (_startNewInput && _operator != null) {
+      return;
+    }
+
+    final value = double.tryParse(_display);
+
+    if (value == null || value == 0) {
+      return;
+    }
+
+    setState(() {
+      if (_display.startsWith('-')) {
+        _display = _display.substring(1);
+      } else {
+        _display = '-$_display';
+      }
+    });
+  }
+
   // Determine the action for each button.
   VoidCallback? _buttonAction(String label) {
     if (_isDigit(label)) {
@@ -149,6 +170,10 @@ class _CalculatorPageState extends State<CalculatorPage> {
 
     if (label == '%') {
       return _percentage;
+    }
+
+    if (label == '±') {
+      return _toggleSign;
     }
 
     return null;

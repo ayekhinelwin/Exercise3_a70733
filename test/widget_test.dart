@@ -175,4 +175,16 @@ void main() {
 
     expect(getDisplay(tester), '0.5');
   });
+
+  testWidgets('Sign toggle changes positive and negative values', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['8', '±']);
+    expect(getDisplay(tester), '-8');
+
+    await pressButtons(tester, ['±']);
+    expect(getDisplay(tester), '8');
+  });
 }
