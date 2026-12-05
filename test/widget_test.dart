@@ -127,4 +127,44 @@ void main() {
 
     expect(getDisplay(tester), '12');
   });
+
+  testWidgets('Subtraction supports negative results', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['5', '-', '8', '=']);
+
+    expect(getDisplay(tester), '-3');
+  });
+
+  testWidgets('Multiplication calculates the correct result', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['7', 'x', '8', '=']);
+
+    expect(getDisplay(tester), '56');
+  });
+
+  testWidgets('Division calculates the correct result', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['8', '/', '2', '=']);
+
+    expect(getDisplay(tester), '4');
+  });
+
+  testWidgets('Division by zero displays an error', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['8', '/', '0', '=']);
+
+    expect(getDisplay(tester), 'Error: Division by zero');
+  });
+
+  testWidgets('Calculator recovers after division error', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await pressButtons(tester, ['8', '/', '0', '=', '5']);
+
+    expect(getDisplay(tester), '5');
+  });
 }

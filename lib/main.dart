@@ -121,7 +121,7 @@ class _CalculatorPageState extends State<CalculatorPage> {
       return _delete;
     }
 
-    if (label == '+') {
+    if (['+', '-', 'x', '/'].contains(label)) {
       return () => _selectOperator(label);
     }
 
@@ -186,6 +186,16 @@ class _CalculatorPageState extends State<CalculatorPage> {
     switch (operator) {
       case '+':
         return left + right;
+
+      case '-':
+        return left - right;
+
+      case 'x':
+        return left * right;
+
+      case '/':
+        return left / right;
+
       default:
         throw StateError('Unsupported operator');
     }
@@ -198,6 +208,11 @@ class _CalculatorPageState extends State<CalculatorPage> {
     final operation = _operator;
 
     if (left == null || right == null || operation == null) {
+      return false;
+    }
+
+    if (operation == '/' && right == 0) {
+      _showError('Error: Division by zero');
       return false;
     }
 
