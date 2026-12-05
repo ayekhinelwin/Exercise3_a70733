@@ -105,7 +105,22 @@ class _CalculatorPageState extends State<CalculatorPage> {
       return _clear;
     }
 
+    if (label == '<') {
+      return _delete;
+    }
+
     return null;
+  }
+
+  // Delete the last character from the display.
+  void _delete() {
+    setState(() {
+      if (_display.length <= 1) {
+        _display = '0';
+      } else {
+        _display = _display.substring(0, _display.length - 1);
+      }
+    });
   }
 
   // Build an individual calculator button.

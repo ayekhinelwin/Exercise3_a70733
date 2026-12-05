@@ -76,4 +76,33 @@ void main() {
 
     expect(display.data, '0');
   });
+
+  testWidgets('Delete removes digits and stops at zero', (tester) async {
+    await tester.pumpWidget(const CalculatorApp());
+
+    await tester.tap(find.widgetWithText(FilledButton, '7'));
+    await tester.pump();
+
+    await tester.tap(find.widgetWithText(FilledButton, '2'));
+    await tester.pump();
+
+    final deleteButton = find.widgetWithText(FilledButton, '<');
+
+    final displayFinder = find.byKey(const Key('calculator-display'));
+
+    await tester.tap(deleteButton);
+    await tester.pump();
+
+    expect(tester.widget<Text>(displayFinder).data, '7');
+
+    await tester.tap(deleteButton);
+    await tester.pump();
+
+    expect(tester.widget<Text>(displayFinder).data, '0');
+
+    await tester.tap(deleteButton);
+    await tester.pump();
+
+    expect(tester.widget<Text>(displayFinder).data, '0');
+  });
 }
