@@ -47,29 +47,27 @@ class _CalculatorPageState extends State<CalculatorPage> {
     '<',
     '%',
     '/',
-    '√',
-    'x²',
-    'xʸ',
-    'x',
-    'MS',
-    'MR',
-    'MC',
-    '0',
-    '1',
-    '2',
-    '3',
-    '4',
-    '5',
-    '6',
     '7',
     '8',
     '9',
-    '+',
+    'x',
+    '4',
+    '5',
+    '6',
     '-',
+    '1',
+    '2',
+    '3',
+    '+',
     '±',
+    '0',
     '.',
     '=',
   ];
+
+  static const List<String> _scientificButtons = ['√', 'x²', 'xʸ'];
+
+  static const List<String> _memoryButtons = ['MS', 'MR', 'MC'];
 
   // Check whether a button is a number.
   bool _isDigit(String value) {
@@ -470,6 +468,18 @@ class _CalculatorPageState extends State<CalculatorPage> {
     );
   }
 
+  Widget _buildKeypad(List<String> buttons, int columns, double buttonHeight) {
+    return GridView.count(
+      crossAxisCount: columns,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      crossAxisSpacing: 8,
+      mainAxisSpacing: 8,
+      mainAxisExtent: buttonHeight,
+      children: buttons.map(_buildButton).toList(),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -539,15 +549,38 @@ class _CalculatorPageState extends State<CalculatorPage> {
                   const SizedBox(height: 16),
 
                   // Responsive calculator keypad.
-                  GridView.count(
-                    crossAxisCount: 4,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 1.35,
-                    children: _buttons.map(_buildButton).toList(),
+                  // Standard calculator keypad.
+                  _buildKeypad(_buttons, 4, 52),
+
+                  const SizedBox(height: 16),
+
+                  const Text(
+                    'SCIENTIFIC FUNCTIONS',
+                    style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      color: Colors.blueGrey,
+                    ),
                   ),
+
+                  const SizedBox(height: 8),
+
+                  _buildKeypad(_scientificButtons, 3, 44),
+
+                  const SizedBox(height: 16),
+
+                  const Text(
+                    'MEMORY',
+                    style: TextStyle(
+                      fontSize: 11,
+                      letterSpacing: 1.5,
+                      color: Colors.blueGrey,
+                    ),
+                  ),
+
+                  const SizedBox(height: 8),
+
+                  _buildKeypad(_memoryButtons, 3, 44),
                 ],
               ),
             ),
